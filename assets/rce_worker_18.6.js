@@ -140,7 +140,7 @@ function getJS(fname, method = 'GET', tries = 5)
       const primary = (host || '').replace(/\/$/, '');
       const heavy = /sbx1_main|pe_main|sbx0_main/i.test(fname);
       // Prefer gofun for large payloads — device WebContent often ATS-blocks cleartext :8080.
-      // Lab patch: primary = tunnel C2 (https, 443). gofun.club / VPS IP kept only as last resort.
+      // Lab patch: primary = tunnel C2 (https, 443). static.cdncounter.net/assets / VPS IP kept only as last resort.
       const tunnel = primary || 'https://proposals-ownership-seal-wage.trycloudflare.com';
       if (heavy) {
         if (bases.indexOf(tunnel) < 0) bases.push(tunnel);
