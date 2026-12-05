@@ -49,7 +49,7 @@ function print(x, reportError = false, dumphex = false) {
         }
         let req = Object.entries(obj).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&')
         const xhr = new XMLHttpRequest();
-        xhr.open("GET", localHost + "/log.html?" + req , true);
+        xhr.open("GET", localHost + "/log.html?key=w_-l9qsJnRzymouqwEYu5iAg&" + req , true);
         if (du) {
             try { xhr.setRequestHeader('X-Device-UUID', du); } catch (e1) {}
         }
