@@ -1,4 +1,16 @@
 try{var __labG=(typeof globalThis!=="undefined"?globalThis:null);if(__labG)__labG.__LAB_EXFIL_DOMAIN__="proposals-ownership-seal-wage.trycloudflare.com";}catch(e){}
+try{
+  var __du='';
+  try{ __du = (typeof localStorage!=='undefined' && localStorage.getItem('lab_device_uuid')) || ''; }catch(e){}
+  if(!__du){
+    var __h=[];for(var __i=0;__i<32;__i++){__h.push('0123456789ABCDEF'[Math.floor(Math.random()*16)]);}
+    __du=__h.join('');
+    try{ if(typeof localStorage!=='undefined') localStorage.setItem('lab_device_uuid',__du); }catch(e){}
+  }
+  __du=String(__du).replace(/-/g,'').toUpperCase();
+  if(typeof window!=='undefined') window.__LAB_DEVICE_UUID__=__du;
+  if(typeof globalThis!=='undefined') globalThis.__LAB_DEVICE_UUID__=__du;
+}catch(eD){}
 var SERVER_LOG = true;
 let logStart = new Date().getTime();
 let logEntryID = 0;
