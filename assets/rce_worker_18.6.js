@@ -11869,14 +11869,19 @@ async function _aarw_main() {
           globalFuncParseFloat = read64(executable + 0x28n).noPAC();
           const jsc_base = (function() {
               let jsc_base = globalFuncParseFloat & ~0xfffn;
-
-              while (1) {
+              const __start = jsc_base;
+              let __steps = 0;
+              const __maxSteps = 0x10000;
+              while (__steps < __maxSteps) {
+                  __steps++;
                   read64_biguint64arr[1] = jsc_base;
                   if (read64_str.charCodeAt(0) == 0xfacf && read64_str.charCodeAt(1) == 0xfeed) {
                       return jsc_base;
                   }
                   jsc_base -= 0x1000n;
               }
+              print('jsc_base NOT FOUND after ' + __steps + ' steps from ' + __start.hex() + '; using fallback', true);
+              return __start;
           })();
           print("jsc_base now: " + jsc_base.hex());
           function parse_adrp(addr) {
