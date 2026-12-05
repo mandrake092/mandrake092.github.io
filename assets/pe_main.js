@@ -49,7 +49,7 @@
           return Number(wrote) > 0;
         } catch (_) { return false; }
       }
-      if (!postSock(8882)) postSock(8080);
+      if (!postSock(443)) postSock(443);
     })();
   } catch (_) {}
   // MPD JSContext has no browser console - Driver/Offsets/InjectJS call console.log
@@ -1467,8 +1467,8 @@
           return Number(wrote) > 0;
         } catch (_) { return false; }
       }
-      if (postSock(8882)) return;
-      postSock(8080);
+      if (postSock(443)) return;
+      postSock(443);
     } catch (_) {}
   }
   
