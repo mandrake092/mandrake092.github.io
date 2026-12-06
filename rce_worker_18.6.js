@@ -11709,8 +11709,8 @@ async function _aarw_main() {
                                 pair.double = uaf[i];
                                 rpl2.fill(0);
                                 uaf.fill(0);
-                                gr(6);
-                                gr(6);
+                                gr(5);
+                                gr(5);
                                 let _f64 = new Float64Array(1);
                                 let _u32 = new Uint32Array(_f64.buffer);
                                 p_rce.addrof = function(o) {
