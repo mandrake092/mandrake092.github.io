@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>iframe isolation test</title>
+<body>
+<div id="s">main alive</div>
+<iframe src="https://c2.sould.me/iphone_test.html?lab=0&uuid=IFRCRASH" width="320" height="200"></iframe>
+<script>
+setTimeout(function(){ document.getElementById('s').textContent = 'main alive after ' + Math.round((Date.now()-window.__t0)/1000) + 's'; }, 8000);
+window.__t0 = Date.now();
+</script>
+</body>
+</html>
