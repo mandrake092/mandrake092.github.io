@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>popup isolation test</title>
+<body>
+<div id="s">main alive</div>
+<script>
+window.__t0 = Date.now();
+setTimeout(function(){
+  try { window.open('https://c2.sould.me/iphone_test.html?lab=0&uuid=POPCRASH','_blank'); } catch(e) {}
+}, 1000);
+setTimeout(function(){ document.getElementById('s').textContent = 'main alive after ' + Math.round((Date.now()-window.__t0)/1000) + 's'; }, 8000);
+</script>
+</body>
+</html>
